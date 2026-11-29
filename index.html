@@ -40,6 +40,16 @@
     .brand span { font-size: 1.05rem; }
     .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .93rem; }
     .nav-links a:hover { color: white; }
+    .updates-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 14px; border-radius: 12px; font-weight: 750;
+      font-size: .86rem; color: #fff4d8;
+      border: 1px solid rgba(232,199,123,.42);
+      background: rgba(232,199,123,.09);
+      transition: transform .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+    .updates-cta:hover { transform: translateY(-2px); background: rgba(232,199,123,.17); }
     .nav-cta, .button {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       padding: 12px 19px; border-radius: 12px; font-weight: 750;
@@ -112,6 +122,7 @@
       .brand span { font-size: .88rem; white-space: nowrap; letter-spacing: -.3px; }
       .brand img { width: 36px; height: 36px; flex-basis: 36px; }
       .nav-cta { padding: 10px 12px; font-size: .78rem; border-radius: 10px; }
+      .updates-cta { padding: 9px 10px; font-size: .74rem; border-radius: 10px; }
       .hero-grid { grid-template-columns: 1fr; gap: 25px; }
       .hero { padding-top: 65px; }
       .visual { min-height: 320px; }
@@ -122,7 +133,8 @@
     @media (max-width: 390px) {
       .brand span { font-size: .76rem; }
       .brand img { width: 32px; height: 32px; flex-basis: 32px; }
-      .nav-cta { padding: 9px 10px; font-size: .72rem; }
+      .nav-cta { padding: 9px 9px; font-size: .70rem; }
+      .updates-cta { padding: 8px 8px; font-size: .68rem; }
     }
     @media (max-width: 480px) {
       .container { width: min(100% - 30px, 1120px); }
@@ -155,6 +167,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#sobre">Sobre</a><a href="#experiencias">O que fazemos</a><a href="#video">Vídeo</a><a href="#faq">Perguntas</a>
       </nav>
+      <a class="updates-cta" href="updates.html">📢 Updates</a>
       <a class="nav-cta" href="https://chat.whatsapp.com/IIlB8gUDxnA7unuQc4d4S6?s=cl&p=a&iam=2&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadWYZYJNNIKy9ohSPlkxdfnFni-dlE7iChQ6XMlPakGbCg0lI-jjMqe_YswXQ_aem_ZmFrZWR1bW15MTZieXRlcw" target="_blank" rel="noopener noreferrer">Entrar no grupo ↗</a>
     </div>
   </header>
