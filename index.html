@@ -8,20 +8,22 @@
   <title>Roblox Brasil | Nossa comunidade</title>
   <style>
     :root {
-      --bg: #090d18;
-      --panel: #111827;
-      --panel-2: #151f32;
-      --text: #f5f7ff;
-      --muted: #aab5ca;
-      --blue: #5b8cff;
-      --cyan: #54e1e6;
-      --line: rgba(255,255,255,.10);
+      --bg: #101713;
+      --panel: #17231c;
+      --panel-2: #1b2b21;
+      --text: #fff8ed;
+      --muted: #c3c9bd;
+      --green: #75b887;
+      --red: #d96b68;
+      --gold: #e8c77b;
+      --line: rgba(255,248,237,.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(ellipse at 80% 0%, rgba(55,102,204,.20), transparent 35%), var(--bg);
+      background: radial-gradient(ellipse at 12% 8%, rgba(185,55,55,.13), transparent 28%), radial-gradient(ellipse at 88% 20%, rgba(91,151,105,.13), transparent 30%), radial-gradient(ellipse at 50% 80%, rgba(215,181,104,.06), transparent 35%), var(--bg);
+      overflow-x: hidden;
       color: var(--text);
       line-height: 1.6;
     }
@@ -34,71 +36,93 @@
     }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.5px; }
-    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(84,225,230,.8); }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
     .brand span { font-size: 1.05rem; }
     .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .93rem; }
     .nav-links a:hover { color: white; }
     .nav-cta, .button {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       padding: 12px 19px; border-radius: 12px; font-weight: 750;
-      transition: transform .2s ease, filter .2s ease;
+      transition: transform .2s ease, filter .2s ease; white-space: nowrap;
     }
-    .nav-cta, .button.primary { color: #07111b; background: linear-gradient(110deg, var(--cyan), #83a8ff); }
+    .nav-cta, .button.primary { color: #172018; background: linear-gradient(110deg, #e9ce8b, #a8c99d); }
     .button.secondary { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: white; }
     .nav-cta:hover, .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .hero { padding: 88px 0 78px; overflow: hidden; }
     .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 52px; }
-    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--cyan); font-weight: 800; font-size: .78rem; letter-spacing: 1.8px; text-transform: uppercase; }
-    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--cyan); }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--gold); font-weight: 800; font-size: .78rem; letter-spacing: 1.8px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--red); }
     h1 { margin: 18px 0; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .99; letter-spacing: -3px; }
-    h1 span { background: linear-gradient(100deg, var(--cyan), #91aaff 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h1 span { background: linear-gradient(100deg, #e7c77c, #a8c99d 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero p { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
     .hero-note { margin-top: 20px; color: #8290a9; font-size: .85rem; }
     .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
-    .glow { position: absolute; width: 310px; height: 310px; border-radius: 50%; background: #416fff; filter: blur(95px); opacity: .28; }
+    .glow { position: absolute; width: 310px; height: 310px; border-radius: 50%; background: #a63f3b; filter: blur(95px); opacity: .28; }
     .logo-card {
       position: relative; width: min(340px, 80vw); aspect-ratio: 1; border-radius: 34px;
       display: grid; place-items: center; background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025));
       border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 90px rgba(0,0,0,.38);
       transform: rotate(3deg);
     }
-    .logo-card img { width: 76%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.9); box-shadow: 0 0 55px rgba(84,225,230,.24); }
-    .float-tag { position: absolute; bottom: 24px; right: -10px; padding: 12px 16px; border-radius: 14px; background: #17243a; border: 1px solid var(--line); color: #dce9ff; font-size: .88rem; font-weight: 750; transform: rotate(-4deg); }
+    .logo-card img { width: 76%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.9); box-shadow: 0 0 55px rgba(232,199,123,.20); }
+    .float-tag { position: absolute; bottom: 24px; right: -10px; padding: 12px 16px; border-radius: 14px; background: #26382a; border: 1px solid rgba(232,199,123,.38); color: #fff4d8; font-size: .88rem; font-weight: 750; transform: rotate(-4deg); }
     section { padding: 76px 0; }
     .section-head { max-width: 690px; margin-bottom: 34px; }
     .section-head h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1.5px; line-height: 1.1; }
     .section-head p { color: var(--muted); }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card { padding: 26px; border-radius: 20px; background: linear-gradient(150deg, var(--panel-2), rgba(17,24,39,.8)); border: 1px solid var(--line); }
-    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(84,225,230,.12); color: var(--cyan); font-size: 1.35rem; margin-bottom: 19px; }
+    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(117,184,135,.13); color: #a8d5ad; font-size: 1.35rem; margin-bottom: 19px; }
     .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: .95rem; }
-    .video-section { background: linear-gradient(180deg, transparent, rgba(30,50,85,.22), transparent); }
+    .video-section { background: linear-gradient(180deg, transparent, rgba(103,45,40,.13), transparent); }
     .video-wrap { overflow: hidden; border-radius: 22px; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.3); }
     .video-wrap iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
     .video-caption { margin-top: 13px; color: var(--muted); font-size: .9rem; }
-    .join-panel { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; padding: 38px; border-radius: 24px; background: linear-gradient(110deg, rgba(66,111,255,.23), rgba(84,225,230,.10)); border: 1px solid rgba(126,166,255,.25); }
+    .join-panel { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; padding: 38px; border-radius: 24px; background: linear-gradient(110deg, rgba(132,49,45,.25), rgba(87,133,91,.16)); border: 1px solid rgba(232,199,123,.22); }
     .join-panel h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; margin-bottom: 10px; }
     .join-panel p { color: #c0cce0; max-width: 650px; }
     .faq-list { display: grid; gap: 12px; max-width: 850px; }
     details { padding: 19px 22px; border-radius: 15px; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
     summary { cursor: pointer; list-style: none; font-weight: 750; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
     summary::-webkit-details-marker { display: none; }
-    summary:after { content: "+"; color: var(--cyan); font-size: 1.4rem; }
+    summary:after { content: "+"; color: var(--gold); font-size: 1.4rem; }
     details[open] summary:after { content: "−"; }
     details p { color: var(--muted); margin-top: 12px; max-width: 760px; }
     footer { border-top: 1px solid var(--line); padding: 30px 0; color: #8390a7; font-size: .88rem; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .socials { display: flex; gap: 18px; color: #c7d4e9; }
-    .socials a:hover { color: var(--cyan); }
+    .socials a:hover { color: var(--gold); }
+    /* Natal discreto: neve, luzes e entrada suave dos elementos */
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+    .snowflake { position: absolute; top: -24px; color: rgba(255,255,255,.78); font-size: var(--size, 12px); opacity: var(--opacity, .65); animation: snowfall var(--duration, 13s) linear infinite; animation-delay: var(--delay, 0s); text-shadow: 0 0 8px rgba(255,255,255,.35); }
+    @keyframes snowfall { 0% { transform: translate3d(0,-5vh,0) rotate(0deg); } 100% { transform: translate3d(var(--drift, 35px),110vh,0) rotate(360deg); } }
+    .holiday-lights { position: absolute; top: 0; left: 0; width: 100%; height: 18px; pointer-events: none; opacity: .85; background: radial-gradient(circle at 4% 8px,#d96b68 0 4px,transparent 5px),radial-gradient(circle at 12% 8px,#e8c77b 0 4px,transparent 5px),radial-gradient(circle at 20% 8px,#75b887 0 4px,transparent 5px),radial-gradient(circle at 28% 8px,#d96b68 0 4px,transparent 5px),radial-gradient(circle at 36% 8px,#e8c77b 0 4px,transparent 5px),radial-gradient(circle at 44% 8px,#75b887 0 4px,transparent 5px),radial-gradient(circle at 52% 8px,#d96b68 0 4px,transparent 5px),radial-gradient(circle at 60% 8px,#e8c77b 0 4px,transparent 5px),radial-gradient(circle at 68% 8px,#75b887 0 4px,transparent 5px),radial-gradient(circle at 76% 8px,#d96b68 0 4px,transparent 5px),radial-gradient(circle at 84% 8px,#e8c77b 0 4px,transparent 5px),radial-gradient(circle at 92% 8px,#75b887 0 4px,transparent 5px); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .ornament { position: absolute; width: 95px; height: 95px; border: 1px solid rgba(232,199,123,.15); border-radius: 50%; pointer-events: none; }
+    .ornament:before { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(232,199,123,.28); font-size: 28px; }
+    .ornament.one { top: 12%; left: -35px; }
+    .ornament.two { right: -35px; bottom: 8%; width: 65px; height: 65px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
     @media (max-width: 800px) {
+      .nav { min-height: 68px; gap: 10px; }
+      .brand { min-width: 0; gap: 8px; }
+      .brand span { font-size: .88rem; white-space: nowrap; letter-spacing: -.3px; }
+      .brand img { width: 36px; height: 36px; flex-basis: 36px; }
+      .nav-cta { padding: 10px 12px; font-size: .78rem; border-radius: 10px; }
       .hero-grid { grid-template-columns: 1fr; gap: 25px; }
       .hero { padding-top: 65px; }
       .visual { min-height: 320px; }
       .cards { grid-template-columns: 1fr; }
       .join-panel { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+    }
+    @media (max-width: 390px) {
+      .brand span { font-size: .76rem; }
+      .brand img { width: 32px; height: 32px; flex-basis: 32px; }
+      .nav-cta { padding: 9px 10px; font-size: .72rem; }
     }
     @media (max-width: 480px) {
       .container { width: min(100% - 30px, 1120px); }
@@ -110,6 +134,18 @@
   </style>
 </head>
 <body>
+  <div class="snow-layer" aria-hidden="true">
+    <span class="snowflake" style="left:4%;--size:12px;--duration:15s;--delay:-3s;--drift:28px">❄</span>
+    <span class="snowflake" style="left:13%;--size:9px;--duration:19s;--delay:-11s;--opacity:.45;--drift:-20px">❅</span>
+    <span class="snowflake" style="left:24%;--size:15px;--duration:17s;--delay:-7s;--drift:42px">❄</span>
+    <span class="snowflake" style="left:37%;--size:10px;--duration:21s;--delay:-15s;--opacity:.5;--drift:-30px">❅</span>
+    <span class="snowflake" style="left:49%;--size:13px;--duration:16s;--delay:-5s;--drift:25px">❄</span>
+    <span class="snowflake" style="left:61%;--size:9px;--duration:20s;--delay:-13s;--opacity:.5;--drift:-24px">❅</span>
+    <span class="snowflake" style="left:73%;--size:14px;--duration:18s;--delay:-9s;--drift:35px">❄</span>
+    <span class="snowflake" style="left:86%;--size:11px;--duration:22s;--delay:-17s;--opacity:.5;--drift:-28px">❅</span>
+    <span class="snowflake" style="left:96%;--size:15px;--duration:16s;--delay:-6s;--drift:20px">❄</span>
+  </div>
+  <div class="holiday-lights" aria-hidden="true"></div>
   <header>
     <div class="container nav">
       <a class="brand" href="#inicio" aria-label="Roblox Brasil - início">
@@ -146,7 +182,7 @@
       </div>
     </section>
 
-    <section id="sobre">
+    <section id="sobre" class="reveal">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Quem somos</span>
@@ -156,7 +192,7 @@
       </div>
     </section>
 
-    <section id="experiencias">
+    <section id="experiencias" class="reveal">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Dentro da comunidade</span>
@@ -164,17 +200,17 @@
           <p>Seja você fã de aventuras, simuladores, roleplay ou experiências competitivas, tem espaço para participar da conversa.</p>
         </div>
         <div class="cards">
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">🎮</div>
             <h3>Descobrir experiências</h3>
             <p>Compartilhe seus jogos favoritos, encontre experiências diferentes e indique aquele jogo que merece ser conhecido.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">💬</div>
             <h3>Trocar ideias</h3>
             <p>Converse sobre atualizações, novidades, eventos, momentos engraçados e tudo que acontece no universo Roblox.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">🧩</div>
             <h3>Mostrar suas criações</h3>
             <p>Apresente projetos, mapas, jogos e ideias. Inspire outros jogadores e receba sugestões para evoluir.</p>
@@ -183,7 +219,7 @@
       </div>
     </section>
 
-    <section class="video-section" id="video">
+    <section class="video-section reveal" id="video">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Confira</span>
@@ -197,7 +233,7 @@
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" class="reveal">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Tire suas dúvidas</span>
@@ -248,12 +284,29 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 Roblox Brasil. Comunidade de fãs.</span>
+      <span>Roblox Brasil • Comunidade de fãs.</span>
       <div class="socials">
         <a href="https://www.instagram.com/robloxbrasil2027/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         <a href="https://chat.whatsapp.com/IIlB8gUDxnA7unuQc4d4S6?s=cl&p=a&iam=2&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadWYZYJNNIKy9ohSPlkxdfnFni-dlE7iChQ6XMlPakGbCg0lI-jjMqe_YswXQ_aem_ZmFrZWR1bW15MTZieXRlcw" target="_blank" rel="noopener noreferrer">Grupo WhatsApp ↗</a>
       </div>
     </div>
   </footer>
+  <script>
+    // Anima os blocos conforme entram na área visível da tela.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>
